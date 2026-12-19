@@ -54,5 +54,7 @@ else
   python3 "$SDK/tools/gen_ui.py" --params build/sdk-native/params.json --out "$FOLDER/Plugin Skins" >/dev/null
   sed -i 's#</plugincontent>#    <uiversion>0.1.0.0</uiversion>\n</plugincontent>#' "$FOLDER/version.xml"
 fi
+# Sounds mode tile + Track Edit icon (MPC Plugin SDK 1.2, docs/plugin-images.md): browser_images/ -> Plugin Skins/browser_images/
+if [ -d browser_images ]; then mkdir -p "$FOLDER/Plugin Skins/browser_images"; cp browser_images/*.png "$FOLDER/Plugin Skins/browser_images/"; fi
 python3 "$SDK/tools/validate.py" "$FOLDER" || true
 echo "built: $FOLDER"
